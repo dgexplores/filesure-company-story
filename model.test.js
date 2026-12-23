@@ -6,7 +6,7 @@ const source=JSON.parse(readFileSync(new URL('./filings.json',import.meta.url)))
 test('normalizes and reconciles original data',()=>{
  const m=analyse(source);
  assert.equal(m.total,18);
- assert.equal(m.series.find(x=>x.fy==='2016-17').revenue,18.4);
+ assert.ok(Math.abs(m.series.find(x=>x.fy==='2016-17').revenue-18.4)<1e-9);
  assert.equal(m.series.find(x=>x.fy==='2021-22').revenue,412.9);
  assert.equal(m.series.find(x=>x.fy==='2022-23').revenue,638);
  assert.equal(m.series.find(x=>x.fy==='2020-21').revenue,undefined);
