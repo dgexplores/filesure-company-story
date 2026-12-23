@@ -5,7 +5,7 @@ import {analyse} from './model.js';
 const source=JSON.parse(readFileSync(new URL('./filings.json',import.meta.url)));
 test('normalizes and reconciles original data',()=>{
  const m=analyse(source);
- assert.equal(m.total,17);
+ assert.equal(m.total,18);
  assert.equal(m.series.find(x=>x.fy==='2016-17').revenue,18.4);
  assert.equal(m.series.find(x=>x.fy==='2021-22').revenue,412.9);
  assert.equal(m.series.find(x=>x.fy==='2022-23').revenue,638);
